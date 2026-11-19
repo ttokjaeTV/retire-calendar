@@ -104,7 +104,7 @@
   <div class="card">
     <div class="step-label"><div class="step-line"></div><span class="step-text">STEP 03</span></div>
     <div class="step-title"><span class="src-dot" style="background:#C4A57B;display:inline-block;margin-right:6px"></span>연금저축·IRP 인출</div>
-    <div class="step-desc">연금계좌에서 꺼내는 돈은 받는 날 나이에 따라 연금소득세(<span data-rule="PENSION.rateByAge[0][1]*100">5.5</span>%·<span data-rule="PENSION.rateByAge[1][1]*100">4.4</span>%·<span data-rule="PENSION.rateByAge[2][1]*100">3.3</span>%)를 떼요. 1년 합계가 <span data-rule="PENSION.separateLimit/1e4">1,500</span>만원을 넘으면 세금이 달라지니 <a href="https://ttokjaetv.github.io/pension-tax-sim/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">연금 인출 세금 시뮬레이터 →</a>에서 확인하세요.</div>
+    <div class="step-desc">연금계좌에서 꺼내는 돈은 받는 날 나이에 따라 연금소득세(<span data-rule="PENSION.rateByAge.0.1*100">5.5</span>%·<span data-rule="PENSION.rateByAge.1.1*100">4.4</span>%·<span data-rule="PENSION.rateByAge.2.1*100">3.3</span>%)를 떼요. 1년 합계가 <span data-rule="PENSION.separateLimit/1e4">1,500</span>만원을 넘으면 세금이 달라지니 <a href="https://ttokjaetv.github.io/pension-tax-sim/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">연금 인출 세금 시뮬레이터 →</a>에서 확인하세요.</div>
     <div class="grid-2">
       <div><label class="label" for="pen-amt">한 번에 꺼내는 금액 (세전)</label><div class="input-wrap"><input type="text" inputmode="numeric" id="pen-amt" data-man value="100"><span class="input-unit">만원</span></div><div class="input-hint" id="pen-hint"></div></div>
       <div><label class="label" for="pen-freq">꺼내는 주기</label><select class="sel" id="pen-freq"><option value="m">매달</option><option value="q36">분기 3·6·9·12월</option><option value="q14">분기 1·4·7·10월</option><option value="q25">분기 2·5·8·11월</option><option value="h">반기 6·12월</option><option value="y4">연 1회 4월</option></select></div>
@@ -171,7 +171,7 @@
         <div class="method-t">이렇게 계산해요</div>
         <ul class="method-list">
           <li><b>국민연금·주택연금</b>: 넣은 월 금액이 매달 그대로 들어온다고 봐요(국민연금은 실수령 기준, 주택연금은 대출이라 세금 없음).</li>
-          <li><b>연금계좌</b>: 꺼내는 금액에서 받는 날 만 나이로 연금소득세(70세 미만 <span data-rule="PENSION.rateByAge[0][1]*100">5.5</span>%, 80세 미만 <span data-rule="PENSION.rateByAge[1][1]*100">4.4</span>%, 그 이상 <span data-rule="PENSION.rateByAge[2][1]*100">3.3</span>% — 소득세법 제129조①5호의2)를 떼요. 세액공제 받지 않은 원금만 꺼낸다고 고르면 세금 0원.</li>
+          <li><b>연금계좌</b>: 꺼내는 금액에서 받는 날 만 나이로 연금소득세(70세 미만 <span data-rule="PENSION.rateByAge.0.1*100">5.5</span>%, 80세 미만 <span data-rule="PENSION.rateByAge.1.1*100">4.4</span>%, 그 이상 <span data-rule="PENSION.rateByAge.2.1*100">3.3</span>% — 소득세법 제129조①5호의2)를 떼요. 세액공제 받지 않은 원금만 꺼낸다고 고르면 세금 0원.</li>
           <li><b>배당</b>: 투자금 × 배당률(세전)을 받는 달 수로 나눠 그 달에 넣고, 국내상장 <span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%·미국 직투 <span data-rule="FIN_INCOME.usWithholding*100">15</span>%를 떼요(원 미만 버림).</li>
           <li><b>빈 달 채우기</b>: 분기 배당 세 가지(1·4·7·10 / 2·5·8·11 / 3·6·9·12월) 가운데 지금 들어오는 돈의 합이 가장 적은 쪽을 알려 드려요.</li>
         </ul>
